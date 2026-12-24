@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Code Mode MCP server for ascii-forge (Cloudflare pattern: only 2 tools!).
+ * Code Mode MCP server for glyphframe (Cloudflare pattern: only 2 tools!).
  *
  * Exposes:
  *   1. search({ query })   — discover templates, layer types, shaders, palettes, and SDK methods
@@ -46,7 +46,7 @@ const CATALOG = [
 const CODE_MODE_TOOLS = [
   {
     name: 'search',
-    description: 'Search ascii-forge capabilities, layer specs, shaders, palettes, templates, and SDK methods.',
+    description: 'Search glyphframe capabilities, layer specs, shaders, palettes, templates, and SDK methods.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -165,7 +165,7 @@ rl.on('line', (line) => {
     respond(id, {
       protocolVersion: '2024-11-05',
       capabilities: { tools: {} },
-      serverInfo: { name: 'ascii-forge-codemode', version: '1.0.0' },
+      serverInfo: { name: 'glyphframe-codemode', version: '1.0.0' },
     });
     return;
   }

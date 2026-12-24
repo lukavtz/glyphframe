@@ -50,7 +50,7 @@ export function exportHtmlPlayer(sceneInput) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>${escapeHtml(scene.title)} — ascii-forge</title>
+<title>${escapeHtml(scene.title)} — glyphframe</title>
 <style>
   :root { --bg: ${scene.palette.bg}; --accent: ${scene.palette.accent}; --fg: ${scene.palette.fg}; }
   * { box-sizing: border-box; }

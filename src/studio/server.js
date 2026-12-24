@@ -1,5 +1,5 @@
 /**
- * Zero-dependency minimal local Web Studio HTTP server for ascii-forge.
+ * Zero-dependency minimal local Web Studio HTTP server for glyphframe.
  * Serves the studio UI + JSON API over localhost.
  */
 

@@ -1,5 +1,5 @@
 /**
- * 3D extruded ASCII layer powered by ascii-forge's internal extrude3d & png modules.
+ * 3D extruded ASCII layer powered by glyphframe's internal extrude3d & png modules.
  * Supports text masks (via built-in 5x7 font), geometric shapes, emblem logo,
  * or PNG mask files via zero-dep PNG decoding.
  */

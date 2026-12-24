@@ -74,7 +74,7 @@ test('MCP Code Mode server exposes only search + execute and runs forge SDK', ()
   const out = execFileSync('node', ['src/mcp/server.js'], { input, encoding: 'utf8' });
   const lines = out.trim().split('\n').map((l) => JSON.parse(l));
   assert.equal(lines.length, 4);
-  assert.equal(lines[0].result.serverInfo.name, 'ascii-forge-codemode');
+  assert.equal(lines[0].result.serverInfo.name, 'glyphframe-codemode');
   assert.deepEqual(lines[1].result.tools.map((t) => t.name), ['search', 'execute']);
   assert.ok(lines[2].result.content[0].text.includes('plasma'));
   assert.ok(lines[3].result.content[0].text.includes('ASCII FORGE'));
@@ -129,7 +129,7 @@ test('local Web Studio HTTP API serves UI, meta, scene, and rendered frame', asy
   const { server, url } = await startStudio({ template: 'cyber-forge', port: 0 });
   try {
     const html = await (await fetch(`${url}/`)).text();
-    assert.ok(html.includes('ascii-forge'));
+    assert.ok(html.includes('glyphframe'));
     const meta = await (await fetch(`${url}/api/meta`)).json();
     assert.ok(meta.layerTypes.includes('transition') && meta.layerTypes.includes('image'));
     const frame = await (await fetch(`${url}/api/frame`, {

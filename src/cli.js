@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ascii-forge CLI — deterministic ASCII art & ASCII motion video engine.
+ * glyphframe CLI — deterministic ASCII art & ASCII motion video engine.
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -44,7 +44,7 @@ function ensureDir(p) {
 }
 
 function printHelp() {
-  console.log(`ascii-forge v1.0.0 — deterministic ASCII art & motion video engine
+  console.log(`glyphframe v1.0.0 — deterministic ASCII art & motion video engine
 
 Commands:
   templates                               List built-in scene templates & palettes
@@ -192,7 +192,7 @@ async function main() {
       template: isTemplate ? target : 'cyber-forge',
       port: Number(args.port ?? 4321),
     });
-    console.log(`ascii-forge studio running at ${url}`);
+    console.log(`glyphframe studio running at ${url}`);
     return;
   }
 

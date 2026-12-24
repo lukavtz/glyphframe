@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>ascii-forge</h1>
+<h1>glyphframe</h1>
 
 <p>Deterministic, zero-dependency ASCII art &amp; motion video engine.<br/>
 Built for AI agents (<b>Code Mode MCP</b>) and humans (minimal <b>Web Studio</b> + CLI).</p>
@@ -16,7 +16,7 @@ Built for AI agents (<b>Code Mode MCP</b>) and humans (minimal <b>Web Studio</b>
 
 <br/>
 
-<img src="assets/hero.png" alt="ascii-forge hero preview" width="880" />
+<img src="assets/hero.png" alt="glyphframe hero preview" width="880" />
 
 </div>
 
@@ -27,7 +27,7 @@ Same scene JSON + same `seed` → byte-identical frames across terminal ANSI, SV
 ## Demo
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Kabachok Games promo rendered with ascii-forge" width="880" />
+  <img src="assets/demo.gif" alt="Kabachok Games promo rendered with glyphframe" width="880" />
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ Same scene JSON + same `seed` → byte-identical frames across terminal ANSI, SV
 ## Built-in Templates
 
 <p align="center">
-  <img src="assets/templates.png" alt="Built-in ascii-forge templates" width="880" />
+  <img src="assets/templates.png" alt="Built-in glyphframe templates" width="880" />
 </p>
 
 ## Procedural Shaders
@@ -59,8 +59,8 @@ Agents and designers can render multi-frame contact sheets to inspect timing, le
 **Requirements:** Node.js `>= 20`. Optional for PNG/video export: `rsvg-convert`, `ffmpeg`, and a monospace font (`JetBrainsMono Nerd Font`, `Adwaita Mono`, or `Liberation Mono`).
 
 ```bash
-git clone https://github.com/lukavtz/ascii-forge.git
-cd ascii-forge
+git clone https://github.com/lukavtz/glyphframe.git
+cd glyphframe
 
 # Preview or play live in your terminal
 node src/cli.js templates
@@ -82,7 +82,7 @@ npm test
 
 ## Code Mode MCP
 
-`ascii-forge` ships a Cloudflare-style **Code Mode** stdio MCP server (`src/mcp/server.js`) exposing only **2 tools** (~250 tokens in context instead of dozens of operation schemas):
+`glyphframe` ships a Cloudflare-style **Code Mode** stdio MCP server (`src/mcp/server.js`) exposing only **2 tools** (~250 tokens in context instead of dozens of operation schemas):
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -92,9 +92,9 @@ npm test
 ```json
 {
   "mcpServers": {
-    "ascii-forge": {
+    "glyphframe": {
       "command": "node",
-      "args": ["/path/to/ascii-forge/src/mcp/server.js"]
+      "args": ["/path/to/glyphframe/src/mcp/server.js"]
     }
   }
 }
@@ -115,6 +115,10 @@ return forge.export(scene, 'out/hello.mp4', 'mp4');
 An agent workflow guide is included in [SKILL.md](SKILL.md).
 
 ## Web Studio
+
+<p align="center">
+  <img src="assets/studio.png" alt="glyphframe local Web Studio screenshot" width="880" />
+</p>
 
 Launch the minimal local editor (zero frameworks, zero build step):
 

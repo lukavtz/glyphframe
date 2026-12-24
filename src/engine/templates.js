@@ -1,5 +1,5 @@
 /**
- * Curated showcase scene templates demonstrating ascii-forge's capabilities.
+ * Curated showcase scene templates demonstrating glyphframe's capabilities.
  */
 
 export const TEMPLATES = {
@@ -71,7 +71,7 @@ export const TEMPLATES = {
         y: 0,
         width: 94,
         height: 32,
-        title: 'ASCII-FORGE v1.0 // DETERMINISTIC MOTION ENGINE',
+        title: 'GLYPHFRAME v1.0 // DETERMINISTIC MOTION ENGINE',
         color: '#00f5d4',
         titleColor: '#ffe66d',
         opacity: 0.95,

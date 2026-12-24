@@ -1,6 +1,6 @@
 /**
  * Clean, self-contained 3D ASCII mask extrusion & intro engine.
- * Zero external dependencies — integrates directly with ascii-forge's rng & easing utilities.
+ * Zero external dependencies — integrates directly with glyphframe's rng & easing utilities.
  *
  * Portions of the extrusion/pose/intro algorithms are adapted from monster-ascii
  * (Apache-2.0 License; see NOTICE in repository root).

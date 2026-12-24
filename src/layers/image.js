@@ -29,7 +29,7 @@ function loadMediaFrames(filePath, fps = 12) {
     frames = [png];
   } else {
     // Extract video/GIF frames to a temp folder using ffmpeg
-    const dir = mkdtempSync(join(tmpdir(), 'ascii-forge-media-'));
+    const dir = mkdtempSync(join(tmpdir(), 'glyphframe-media-'));
     execFileSync('ffmpeg', [
       '-y', '-i', filePath,
       '-vf', `fps=${fps},scale=160:-1`,

@@ -1,15 +1,15 @@
 ---
-name: ascii-forge
-description: Create deterministic ASCII art and ASCII motion videos (MP4, WebM, GIF, HTML, SVG, ANSI) using the local ascii-forge engine and Code Mode MCP server (search + execute).
+name: glyphframe
+description: Create deterministic ASCII art and ASCII motion videos (MP4, WebM, GIF, HTML, SVG, ANSI) using the local glyphframe engine and Code Mode MCP server (search + execute).
 ---
 
-# ascii-forge Agent Skill
+# glyphframe Agent Skill
 
-Use `ascii-forge` whenever the user wants crisp, deterministic ASCII art, terminal intros, hero animations, README GIFs, or ASCII motion videos.
+Use `glyphframe` whenever the user wants crisp, deterministic ASCII art, terminal intros, hero animations, README GIFs, or ASCII motion videos.
 
 ## Core Architecture: Code Mode MCP (`search` + `execute`)
 
-`ascii-forge` exposes a Cloudflare-style **Code Mode MCP** server (`src/mcp/server.js`) with **only 2 tools** (~250 tokens in context):
+`glyphframe` exposes a Cloudflare-style **Code Mode MCP** server (`src/mcp/server.js`) with **only 2 tools** (~250 tokens in context):
 1. **`search({ query })`** — discover templates, layer types, shaders, palettes, and `forge` SDK methods.
 2. **`execute({ code })`** — run JavaScript against the pre-injected `forge` SDK inside an isolated `node:vm` context (120s timeout) to compose, validate, preview, storyboard, and export scenes in a single call.
 
@@ -117,8 +117,8 @@ return forge.preview(scene, 24);
 
 ## CLI Fallback
 ```bash
-node /home/luxvtz/Projects/Tests/ASCII/ascii-forge/src/cli.js templates
-node /home/luxvtz/Projects/Tests/ASCII/ascii-forge/src/cli.js sheet scene.json sheet.png --frames 6 --cols 3
-node /home/luxvtz/Projects/Tests/ASCII/ascii-forge/src/cli.js export scene.json demo.mp4
-node /home/luxvtz/Projects/Tests/ASCII/ascii-forge/src/cli.js play scene.json
+node /home/luxvtz/Projects/Tests/ASCII/glyphframe/src/cli.js templates
+node /home/luxvtz/Projects/Tests/ASCII/glyphframe/src/cli.js sheet scene.json sheet.png --frames 6 --cols 3
+node /home/luxvtz/Projects/Tests/ASCII/glyphframe/src/cli.js export scene.json demo.mp4
+node /home/luxvtz/Projects/Tests/ASCII/glyphframe/src/cli.js play scene.json
 ```

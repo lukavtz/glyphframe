@@ -40,7 +40,7 @@ export function exportVideo(sceneInput, outPath, opts = {}) {
   const format = opts.format || (outPath.endsWith('.gif') ? 'gif' : outPath.endsWith('.webm') ? 'webm' : 'mp4');
   ensureDir(outPath);
 
-  const tmp = mkdtempSync(join(tmpdir(), 'ascii-forge-'));
+  const tmp = mkdtempSync(join(tmpdir(), 'glyphframe-'));
   try {
     let count = 0;
     for (const { index, buffer } of iterateFrames(scene)) {
