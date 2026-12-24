@@ -1,0 +1,6 @@
+node_modules/
+dist-demo/
+dist-kabachok/
+*.log
+.DS_Store
+tmp/

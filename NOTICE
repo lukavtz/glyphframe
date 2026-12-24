@@ -1,0 +1,9 @@
+ascii-forge
+===========
+
+Portions of the 3D mask extrusion, rotation pose, intro transition, and
+zero-dependency PNG decoder algorithms in:
+  - src/core/extrude3d.js
+  - src/core/png.js
+are adapted from monster-ascii (https://github.com/Monstertov/monster-ascii),
+licensed under the Apache License, Version 2.0.

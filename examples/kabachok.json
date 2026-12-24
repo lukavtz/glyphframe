@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "title": "KABACHOK GAMES // Indie Studio Teaser",
+  "canvas": {
+    "width": 96,
+    "height": 30,
+    "cellAspect": 0.5
+  },
+  "fps": 15,
+  "duration": 6,
+  "seed": 2026,
+  "palette": {
+    "name": "kabachok",
+    "bg": "#050c07",
+    "fg": "#eaffea",
+    "stops": [
+      "#0b2e16",
+      "#18a33a",
+      "#66ff77",
+      "#ffd166",
+      "#ff5c8a"
+    ],
+    "accent": "#66ff77",
+    "accent2": "#ffd166",
+    "dim": "#194d26",
+    "glow": "#66ff77"
+  },
+  "layers": [
+    {
+      "id": "bg-grid",
+      "type": "shader",
+      "shader": "grid3d",
+      "horizon": 0.62,
+      "speed": 1.1,
+      "opacity": 0.45
+    },
+    {
+      "id": "bg-stars",
+      "type": "shader",
+      "shader": "starfield",
+      "count": 75,
+      "speed": 0.95,
+      "opacity": 0.65
+    },
+    {
+      "id": "sparks",
+      "type": "particles",
+      "style": "sparks",
+      "count": 32,
+      "speed": 1,
+      "opacity": 0.68,
+      "colors": [
+        "#66ff77",
+        "#ffd166",
+        "#00f5d4"
+      ]
+    },
+    {
+      "id": "act1-kabachok",
+      "type": "text",
+      "text": "KABACHOK",
+      "block": true,
+      "glyph": "█",
+      "align": "center",
+      "y": 6,
+      "start": 0,
+      "end": 2.5,
+      "effect": "decode",
+      "revealDuration": 0.95,
+      "colors": [
+        "#2aff6d",
+        "#66ff77",
+        "#ffd166"
+      ],
+      "gradient": true,
+      "bold": true
+    },
+    {
+      "id": "act1-sub",
+      "type": "text",
+      "text": "  >>> INDIE WEB GAME STUDIO <<<  ",
+      "align": "center",
+      "y": 16,
+      "start": 0.55,
+      "end": 2.5,
+      "effect": "typewriter",
+      "revealDuration": 0.9,
+      "bg": "#050c07",
+      "color": "#ffd166",
+      "bold": true
+    },
+    {
+      "id": "act1-badge",
+      "type": "text",
+      "text": "  [ BUILT FOR BROWSERS ]  ",
+      "align": "center",
+      "y": 20,
+      "start": 1,
+      "end": 2.5,
+      "effect": "fade",
+      "revealDuration": 0.5,
+      "bg": "#050c07",
+      "color": "#66ff77"
+    },
+    {
+      "id": "act2-diamond",
+      "type": "monster3d",
+      "source": "shape",
+      "shape": "diamond",
+      "maskSize": 34,
+      "width": 40,
+      "height": 16,
+      "y": 3,
+      "start": 2.4,
+      "end": 4.5,
+      "depth": 0.28,
+      "rotation": "spinY",
+      "speed": 1.05,
+      "intro": "assemble",
+      "introDuration": 0.55,
+      "colors": [
+        "#18a33a",
+        "#66ff77",
+        "#ffd166",
+        "#ff5c8a"
+      ],
+      "ramp": " .:-=+*#%@"
+    },
+    {
+      "id": "act2-stack",
+      "type": "text",
+      "text": "  HTML5   ·   THREE.JS   ·   YANDEX GAMES  ",
+      "align": "center",
+      "y": 21,
+      "start": 2.6,
+      "end": 4.5,
+      "effect": "decode",
+      "revealDuration": 0.65,
+      "bg": "#050c07",
+      "colors": [
+        "#66ff77",
+        "#ffd166",
+        "#00f5d4"
+      ],
+      "gradient": true,
+      "bold": true
+    },
+    {
+      "id": "act2-note",
+      "type": "text",
+      "text": "  ZERO INSTALL · INSTANT PLAY  ",
+      "align": "center",
+      "y": 24,
+      "start": 2.95,
+      "end": 4.5,
+      "effect": "fade",
+      "revealDuration": 0.4,
+      "bg": "#050c07",
+      "color": "#b8ffca"
+    },
+    {
+      "id": "act3-title",
+      "type": "text",
+      "text": "GAMES",
+      "block": true,
+      "glyph": "█",
+      "align": "center",
+      "y": 5,
+      "start": 4.3,
+      "end": 6,
+      "effect": "decode",
+      "revealDuration": 0.55,
+      "colors": [
+        "#ffd166",
+        "#ff9f1c",
+        "#66ff77"
+      ],
+      "gradient": true,
+      "bold": true
+    },
+    {
+      "id": "act3-url",
+      "type": "text",
+      "text": "  kabachok-games.github.io  ",
+      "align": "center",
+      "y": 16,
+      "start": 4.45,
+      "end": 6,
+      "effect": "typewriter",
+      "revealDuration": 0.65,
+      "bg": "#050c07",
+      "color": "#ffffff",
+      "bold": true
+    },
+    {
+      "id": "act3-cta",
+      "type": "text",
+      "text": "  >> PRESS PLAY <<  ",
+      "align": "center",
+      "y": 20,
+      "start": 4.9,
+      "end": 6,
+      "effect": "glitch",
+      "bg": "#050c07",
+      "color": "#66ff77",
+      "bold": true
+    },
+    {
+      "id": "post",
+      "type": "post",
+      "scanlines": 0.14,
+      "vignette": 0.42
+    },
+    {
+      "id": "frame",
+      "type": "box",
+      "style": "cyber",
+      "x": 1,
+      "y": 0,
+      "width": 94,
+      "height": 30,
+      "title": "KABACHOK GAMES // 2026",
+      "color": "#66ff77",
+      "titleColor": "#ffd166"
+    }
+  ]
+}

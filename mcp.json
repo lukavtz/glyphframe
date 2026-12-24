@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ascii-forge": {
+      "command": "node",
+      "args": ["/home/luxvtz/Projects/Tests/ASCII/ascii-forge/src/mcp/server.js"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ascii-forge",
+  "version": "1.0.0",
+  "description": "Deterministic, agent-native ASCII art & ASCII motion video engine with CLI, MCP server, 3D extrusion (monster-ascii), procedural shaders, and SVG/HTML/GIF/MP4/WebM export.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ascii-forge": "./src/cli.js"
+  },
+  "exports": {
+    ".": "./src/engine/render.js",
+    "./schema": "./src/core/schema.js",
+    "./buffer": "./src/core/buffer.js",
+    "./templates": "./src/engine/templates.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "mcp": "node src/mcp/server.js",
+    "demo": "node src/cli.js demo"
+  }
+}
