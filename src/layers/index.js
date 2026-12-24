@@ -8,6 +8,8 @@ import { renderText } from './text.js';
 import { renderBox } from './box.js';
 import { renderParticles } from './particles.js';
 import { renderPost } from './post.js';
+import { renderTransition } from './transition.js';
+import { renderImage } from './image.js';
 
 export const LAYER_RENDERERS = {
   shader: renderShader,
@@ -16,6 +18,8 @@ export const LAYER_RENDERERS = {
   box: renderBox,
   particles: renderParticles,
   post: renderPost,
+  transition: renderTransition,
+  image: renderImage,
 };
 
 export function renderLayer(buf, layer, ctx) {

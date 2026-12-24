@@ -64,6 +64,21 @@ Use `ascii-forge` whenever the user wants crisp, deterministic ASCII art, termin
 ### 6. `post`
 - `scanlines` (0..0.75), `vignette` (0..0.95), `glitch` (0..1), `glitchRate`
 
+### 7. `transition`
+- `style`: `wipe` | `iris` | `blinds` | `dissolve` | `glitch-cut`
+- `mode`: `in` (reveal) | `out` (cover), `direction`: `left` | `right` | `up` | `down`
+- `ease`, `color`, `edgeColor`, `edgeChar`, `bands`
+
+### 8. `image` (PNG / GIF / MP4 → ASCII)
+- `path`: path to PNG (zero-dep) or GIF/MP4 (extracted via `ffmpeg`)
+- `width`, `height`, `x`, `y`, `fps`, `loop`, `ramp`, `threshold`, `invert`, `colorMode` (`palette` | `truecolor` | `mono`)
+
+### Audio track (optional)
+Add `"audio": { "path": "track.mp3", "volume": 1, "fadeOut": 0.5 }` to any scene (or pass `--audio` in CLI) to mux audio cleanly into `mp4`/`webm`.
+
+### Minimal Local Web Studio
+Run `node src/cli.js studio [scene.json|template]` (default `http://127.0.0.1:4321`) for live preview, layer stack editing, timeline scrubber, JSON inspector, and 1-click export.
+
 ### Keyframes (any layer!)
 ```json
 "keyframes": {

@@ -7,7 +7,7 @@ import { getPalette } from './color.js';
 
 export const SCENE_VERSION = 1;
 
-export const LAYER_TYPES = ['shader', 'monster3d', 'text', 'box', 'particles', 'post'];
+export const LAYER_TYPES = ['shader', 'monster3d', 'text', 'box', 'particles', 'post', 'transition', 'image'];
 
 export function normalizeScene(input = {}) {
   const canvas = input.canvas || {};
@@ -42,6 +42,7 @@ export function normalizeScene(input = {}) {
     totalFrames,
     seed,
     palette,
+    audio: input.audio && typeof input.audio === 'object' ? input.audio : null,
     layers,
   };
 }

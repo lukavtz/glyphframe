@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ascii-forge studio</title>
+<style>
+  :root {
+    --bg: #0b0c0f;
+    --panel: #111318;
+    --panel-2: #161920;
+    --line: #232732;
+    --text: #e6e9ef;
+    --muted: #7c8496;
+    --accent: #6ee7b7;
+    --danger: #f87171;
+    --mono: 'JetBrainsMono Nerd Font', 'Adwaita Mono', 'Liberation Mono', ui-monospace, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 13px; overflow: hidden; }
+  button, select, input {
+    font-family: inherit; font-size: 12px; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px;
+    padding: 5px 10px; outline: none; transition: border-color .15s, background .15s;
+  }
+  button { cursor: pointer; font-weight: 500; }
+  button:hover { border-color: #3a4152; background: #1c202a; }
+  button.primary { background: var(--text); color: #0b0c0f; border-color: var(--text); font-weight: 600; }
+  button.primary:hover { opacity: .9; }
+  button.active { border-color: var(--accent); color: var(--accent); }
+  select:focus, input:focus, textarea:focus { border-color: #4c566e; }
+
+  .app { display: grid; grid-template-rows: 46px 1fr; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .status { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-right: 6px; }
+  .status.err { color: var(--danger); }
+
+  .workspace { display: grid; grid-template-columns: 260px 1fr 310px; min-height: 0; }
+  .sidebar, .inspector {
+    background: var(--panel); display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .sidebar { border-right: 1px solid var(--line); }
+  .inspector { border-left: 1px solid var(--line); }
+
+  .section { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; }
+
+  .layers-scroll { flex: 1; overflow-y: auto; padding: 8px; }
+  .layer {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 7px 9px; margin-bottom: 4px; border-radius: 6px; border: 1px solid transparent;
+    cursor: pointer; transition: background .12s, border-color .12s;
+  }
+  .layer:hover { background: var(--panel-2); }
+  .layer.selected { background: var(--panel-2); border-color: #363e52; }
+  .layer-name { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .layer-type { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .layer-btns { display: flex; gap: 2px; }
+  .icon-btn {
+    padding: 2px 5px; font-size: 11px; line-height: 1; background: transparent;
+    border-color: transparent; color: var(--muted); border-radius: 4px;
+  }
+  .icon-btn:hover { background: #232836; color: var(--text); border-color: transparent; }
+
+  .center { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+  .stage-host {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 28px; overflow: auto;
+    background-image: radial-gradient(circle at 1px 1px, #171a22 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+  .stage-frame {
+    position: relative; padding: 20px 24px; border-radius: 10px;
+    border: 1px solid var(--line); background: #060812;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .55); overflow: hidden;
+  }
+  .stage-frame.crt::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+  }
+  pre#screen {
+    margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.25;
+    white-space: pre; letter-spacing: 0;
+  }
+
+  .timeline {
+    height: 54px; display: flex; align-items: center; gap: 12px;
+    padding: 0 16px; border-top: 1px solid var(--line); background: var(--panel);
+  }
+  .timeline input[type=range] {
+    flex: 1; padding: 0; background: transparent; border: none; accent-color: var(--text); height: 4px;
+  }
+  .meta-pill { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  textarea#editor {
+    flex: 1; width: 100%; resize: none; border: none; background: #0d0f14;
+    color: #d6deeb; font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+    padding: 12px 14px; outline: none;
+  }
+  .export-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .export-bar button { padding: 6px 4px; font-family: var(--mono); font-size: 11px; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>ascii-forge</span>
+      <span style="color:var(--muted);font-weight:400">/ studio</span>
+    </div>
+    <div class="top-actions">
+      <span id="status" class="status">ready</span>
+      <select id="templateSelect" title="Load template"></select>
+      <button id="crtBtn" class="active">CRT</button>
+      <button id="saveBtn">Save</button>
+      <button id="exportMp4Btn" class="primary">Export MP4</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="section">
+        <div class="section-head"><span>Scene</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Palette</label>
+            <select id="paletteSelect"></select>
+          </div>
+          <div class="field">
+            <label>Seed</label>
+            <input id="seedInput" type="number" />
+          </div>
+          <div class="field">
+            <label>FPS</label>
+            <input id="fpsInput" type="number" min="1" max="60" />
+          </div>
+          <div class="field">
+            <label>Duration (s)</label>
+            <input id="durInput" type="number" step="0.5" min="0.5" max="60" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="padding:12px 14px 4px;margin:0">
+        <span>Layers</span>
+        <select id="addLayerSelect" style="padding:2px 6px;font-size:10px">
+          <option value="">+ Add</option>
+        </select>
+      </div>
+      <div id="layersList" class="layers-scroll"></div>
+    </aside>
+
+    <section class="center">
+      <div class="stage-host">
+        <div id="stageFrame" class="stage-frame crt">
+          <pre id="screen">Loading…</pre>
+        </div>
+      </div>
+      <div class="timeline">
+        <button id="playBtn" style="min-width:60px">Pause</button>
+        <input id="scrubber" type="range" min="0" max="59" value="0" />
+        <span id="timeMeta" class="meta-pill">00 / 59 · 0.00s</span>
+        <span id="hashMeta" class="meta-pill">#--------</span>
+      </div>
+    </section>
+
+    <aside class="inspector">
+      <div class="section" style="padding-bottom:10px">
+        <div class="section-head" style="margin-bottom:4px">
+          <span id="inspectorTitle">Layer JSON</span>
+          <button id="applyBtn" style="padding:2px 8px;font-size:11px">Apply</button>
+        </div>
+        <div class="hint" id="inspectorError" style="color:var(--danger);display:none"></div>
+      </div>
+      <textarea id="editor" spellcheck="false"></textarea>
+      <div class="section">
+        <div class="section-head"><span>Export</span></div>
+        <div class="export-bar">
+          <button data-fmt="png">PNG</button>
+          <button data-fmt="svg">SVG</button>
+          <button data-fmt="sheet">Sheet</button>
+          <button data-fmt="html">HTML</button>
+          <button data-fmt="gif">GIF</button>
+          <button data-fmt="webm">WebM</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let scene = null;
+  let norm = null;
+  let selectedId = null;
+  let frame = 0;
+  let playing = true;
+  let timer = null;
+  let busy = false;
+
+  const setStatus = (msg, err = false) => {
+    const el = $('status');
+    el.textContent = msg;
+    el.className = 'status' + (err ? ' err' : '');
+  };
+
+  async function api(path, body = null) {
+    const res = await fetch(path, body ? {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    } : undefined);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.errors?.join('; ') || data.error || 'Request failed');
+    return data;
+  }
+
+  function defaultLayer(type) {
+    const id = `${type}-${Date.now().toString(36).slice(-4)}`;
+    if (type === 'shader') return { id, type, shader: 'plasma', opacity: 0.6 };
+    if (type === 'monster3d') return { id, type, source: 'shape', shape: 'diamond', depth: 0.25, rotation: 'spinY' };
+    if (type === 'text') return { id, type, text: 'HELLO', align: 'center', y: 12, effect: 'decode', revealDuration: 0.8, bold: true };
+    if (type === 'box') return { id, type, style: 'rounded', title: 'PANEL', width: 40, height: 10 };
+    if (type === 'particles') return { id, type, style: 'sparks', count: 30, opacity: 0.7 };
+    if (type === 'post') return { id, type, scanlines: 0.15, vignette: 0.4 };
+    if (type === 'transition') return { id, type, style: 'wipe', mode: 'in', start: 0, end: 0.8 };
+    return { id, type, path: '', width: 40, colorMode: 'palette' };
+  }
+
+  function syncControls() {
+    $('paletteSelect').value = typeof scene.palette === 'string' ? scene.palette : (norm?.palette?.name || 'cyber');
+    $('seedInput').value = scene.seed ?? 1337;
+    $('fpsInput').value = scene.fps ?? 15;
+    $('durInput').value = scene.duration ?? 4;
+    $('scrubber').max = Math.max(0, (norm?.totalFrames || 1) - 1);
+  }
+
+  function renderLayers() {
+    const list = $('layersList');
+    list.innerHTML = '';
+    (scene.layers || []).forEach((layer, idx) => {
+      const el = document.createElement('div');
+      el.className = 'layer' + (layer.id === selectedId ? ' selected' : '');
+      el.innerHTML = `
+        <div style="min-width:0">
+          <div class="layer-name" style="opacity:${layer.visible === false ? 0.4 : 1}">${layer.id}</div>
+          <div class="layer-type">${layer.type}</div>
+        </div>
+        <div class="layer-btns">
+          <button class="icon-btn" data-act="vis" title="Toggle">${layer.visible === false ? '○' : '●'}</button>
+          <button class="icon-btn" data-act="up" title="Up">↑</button>
+          <button class="icon-btn" data-act="down" title="Down">↓</button>
+          <button class="icon-btn" data-act="del" title="Delete">×</button>
+        </div>`;
+      el.onclick = (e) => {
+        const act = e.target.dataset?.act;
+        if (act === 'vis') {
+          layer.visible = layer.visible === false;
+          pushScene();
+          return;
+        }
+        if (act === 'up' && idx > 0) {
+          [scene.layers[idx - 1], scene.layers[idx]] = [scene.layers[idx], scene.layers[idx - 1]];
+          pushScene();
+          return;
+        }
+        if (act === 'down' && idx < scene.layers.length - 1) {
+          [scene.layers[idx + 1], scene.layers[idx]] = [scene.layers[idx], scene.layers[idx + 1]];
+          pushScene();
+          return;
+        }
+        if (act === 'del') {
+          scene.layers.splice(idx, 1);
+          if (selectedId === layer.id) selectedId = null;
+          pushScene();
+          return;
+        }
+        selectedId = layer.id;
+        renderLayers();
+        loadInspector();
+      };
+      list.appendChild(el);
+    });
+  }
+
+  function loadInspector() {
+    $('inspectorError').style.display = 'none';
+    const layer = (scene.layers || []).find((l) => l.id === selectedId);
+    if (layer) {
+      $('inspectorTitle').textContent = `Layer · ${layer.id}`;
+      $('editor').value = JSON.stringify(layer, null, 2);
+    } else {
+      $('inspectorTitle').textContent = 'Scene JSON';
+      $('editor').value = JSON.stringify(scene, null, 2);
+    }
+  }
+
+  async function pushScene() {
+    try {
+      const data = await api('/api/scene', { scene });
+      scene = data.scene;
+      norm = data.normalized;
+      syncControls();
+      renderLayers();
+      loadInspector();
+      drawFrame(frame);
+      setStatus('updated');
+    } catch (err) {
+      setStatus(err.message, true);
+    }
+  }
+
+  async function drawFrame(idx) {
+    if (busy || !norm) return;
+    busy = true;
+    try {
+      frame = ((idx % norm.totalFrames) + norm.totalFrames) % norm.totalFrames;
+      const data = await api('/api/frame', { frame });
+      $('screen').innerHTML = data.html;
+      $('stageFrame').style.background = data.bg;
+      $('scrubber').value = data.frame;
+      $('timeMeta').textContent = `${String(data.frame).padStart(2, '0')} / ${data.totalFrames - 1} · ${(data.frame / data.fps).toFixed(2)}s`;
+      $('hashMeta').textContent = `#${data.hash}`;
+    } catch (err) {
+      setStatus(err.message, true);
+    } finally {
+      busy = false;
+    }
+  }
+
+  function restartLoop() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => {
+      if (playing && norm) drawFrame(frame + 1);
+    }, Math.round(1000 / (norm?.fps || 15)));
+  }
+
+  async function boot() {
+    const meta = await api('/api/meta');
+    meta.templates.forEach((t) => {
+      const opt = document.createElement('option');
+      opt.value = t.id; opt.textContent = t.id;
+      $('templateSelect').appendChild(opt);
+    });
+    meta.palettes.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p; opt.textContent = p;
+      $('paletteSelect').appendChild(opt);
+    });
+    meta.layerTypes.forEach((t) => {
+      const opt = document.createElement('option');
+      opt.value = t; opt.textContent = t;
+      $('addLayerSelect').appendChild(opt);
+    });
+
+    const data = await api('/api/scene');
+    scene = data.scene;
+    norm = data.normalized;
+    syncControls();
+    renderLayers();
+    loadInspector();
+    await drawFrame(0);
+    restartLoop();
+  }
+
+  $('templateSelect').onchange = async (e) => {
+    const data = await api('/api/scene', { template: e.target.value });
+    scene = data.scene; norm = data.normalized; selectedId = null; frame = 0;
+    syncControls(); renderLayers(); loadInspector(); await drawFrame(0); restartLoop();
+    setStatus(`loaded ${e.target.value}`);
+  };
+  $('paletteSelect').onchange = (e) => { scene.palette = e.target.value; pushScene(); };
+  $('seedInput').onchange = (e) => { scene.seed = Number(e.target.value) || 0; pushScene(); };
+  $('fpsInput').onchange = (e) => { scene.fps = Math.max(1, Math.min(60, Number(e.target.value) || 15)); pushScene().then(restartLoop); };
+  $('durInput').onchange = (e) => { scene.duration = Math.max(0.5, Math.min(60, Number(e.target.value) || 4)); pushScene(); };
+  $('addLayerSelect').onchange = (e) => {
+    const type = e.target.value;
+    if (!type) return;
+    const layer = defaultLayer(type);
+    scene.layers.push(layer);
+    selectedId = layer.id;
+    e.target.value = '';
+    pushScene();
+  };
+  $('crtBtn').onclick = () => $('crtBtn').classList.toggle('active', $('stageFrame').classList.toggle('crt'));
+  $('playBtn').onclick = () => { playing = !playing; $('playBtn').textContent = playing ? 'Pause' : 'Play'; };
+  $('scrubber').oninput = (e) => { playing = false; $('playBtn').textContent = 'Play'; drawFrame(+e.target.value); };
+  $('applyBtn').onclick = () => {
+    try {
+      const parsed = JSON.parse($('editor').value);
+      const idx = scene.layers.findIndex((l) => l.id === selectedId);
+      if (selectedId && idx >= 0) scene.layers[idx] = parsed;
+      else scene = parsed;
+      $('inspectorError').style.display = 'none';
+      pushScene();
+    } catch (err) {
+      $('inspectorError').textContent = err.message;
+      $('inspectorError').style.display = 'block';
+    }
+  };
+  $('saveBtn').onclick = async () => {
+    try {
+      const res = await api('/api/save', { scene });
+      setStatus(`saved ${res.path.split('/').pop()}`);
+    } catch (err) { setStatus(err.message, true); }
+  };
+  const doExport = async (fmt) => {
+    setStatus(`exporting ${fmt}…`);
+    try {
+      const res = await api('/api/export', { format: fmt, frame, scene });
+      setStatus(`exported ${res.outPath.split('/').pop()}`);
+    } catch (err) { setStatus(err.message, true); }
+  };
+  $('exportMp4Btn').onclick = () => doExport('mp4');
+  document.querySelectorAll('[data-fmt]').forEach((b) => { b.onclick = () => doExport(b.dataset.fmt); });
+
+  boot().catch((err) => setStatus(err.message, true));
+</script>
+</body>
+</html>

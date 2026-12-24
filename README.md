@@ -11,6 +11,10 @@ Deterministic, agent-native **ASCII art & ASCII motion video engine** — zero n
   - `monster3d`: 3D extruded text/shape/logo/PNG with `spinY`, `spinX`, `roll`, `tumble`, `wobble`, `flip`, `orbit`, `bounce`
   - `text`: plain or 5×7 `block` font with `typewriter`, `decode`, `glitch`, `wave`, `fade`, `slide`
   - `box`, `particles`, `post` (`scanlines`, `vignette`, `glitch`)
+  - `transition`: `wipe`, `iris`, `blinds`, `dissolve`, `glitch-cut`
+  - `image`: PNG (zero-dep) or GIF/MP4 (via `ffmpeg`) → ASCII layer
+  - Optional `audio` track muxing (`mp4` AAC / `webm` Opus)
+  - Minimal local **Web Studio** (`node src/cli.js studio`) with live preview, layer stack, timeline scrubber, JSON inspector, and 1-click export
   - Deterministic keyframes & easings on any layer property
 - **Full export matrix**: `plain`, `ansi` (truecolor/256/16), standalone executable `.mjs` terminal player, pixel-aligned `svg`, `png`, multi-frame **contact-sheet PNG**, interactive `html` player, and `gif` / `mp4` / `webm` via `ffmpeg`.
 
@@ -39,6 +43,12 @@ node src/cli.js export examples/kabachok.json out/kabachok.mp4
 node src/cli.js export examples/kabachok.json out/kabachok.gif
 node src/cli.js export examples/kabachok.json out/kabachok.html
 node src/cli.js export examples/kabachok.json out/kabachok-player.mjs
+
+# Open minimal local Web Studio
+node src/cli.js studio examples/kabachok.json
+
+# Export MP4 with audio track
+node src/cli.js export examples/kabachok.json out/kabachok.mp4 --audio track.mp3
 
 # Run test suite
 npm test

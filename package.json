@@ -19,6 +19,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "mcp": "node src/mcp/server.js",
+    "studio": "node src/cli.js studio",
     "demo": "node src/cli.js demo"
   }
 }

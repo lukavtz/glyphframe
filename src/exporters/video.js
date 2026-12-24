@@ -58,6 +58,10 @@ export function exportVideo(sceneInput, outPath, opts = {}) {
     }
 
     const inputPattern = join(tmp, 'frame_%04d.png');
+    const audioCfg = opts.audio || scene.audio || null;
+    const audioPath = typeof audioCfg === 'string' ? audioCfg : audioCfg?.path;
+    const audioVolume = typeof audioCfg === 'object' && audioCfg?.volume !== undefined ? Number(audioCfg.volume) : 1;
+    const audioFadeOut = typeof audioCfg === 'object' && audioCfg?.fadeOut ? Number(audioCfg.fadeOut) : 0;
 
     if (format === 'gif') {
       const palettePath = join(tmp, 'palette.png');
@@ -79,21 +83,24 @@ export function exportVideo(sceneInput, outPath, opts = {}) {
         outPath,
       ], { stdio: 'pipe' });
     } else if (format === 'webm') {
-      execFileSync('ffmpeg', [
-        '-y',
-        '-framerate', String(scene.fps),
-        '-i', inputPattern,
-        '-c:v', 'libvpx-vp9',
-        '-pix_fmt', 'yuv420p',
-        '-b:v', '0',
-        '-crf', '26',
-        outPath,
-      ], { stdio: 'pipe' });
+      const ffArgs = ['-y', '-framerate', String(scene.fps), '-i', inputPattern];
+      if (audioPath) {
+        ffArgs.push('-i', audioPath);
+        const af = [`volume=${audioVolume}`];
+        if (audioFadeOut > 0) af.push(`afade=t=out:st=${Math.max(0, scene.duration - audioFadeOut).toFixed(2)}:d=${audioFadeOut}`);
+        ffArgs.push('-af', af.join(','), '-c:a', 'libopus', '-b:a', '128k', '-shortest');
+      }
+      ffArgs.push('-c:v', 'libvpx-vp9', '-pix_fmt', 'yuv420p', '-b:v', '0', '-crf', '26', outPath);
+      execFileSync('ffmpeg', ffArgs, { stdio: 'pipe' });
     } else {
-      execFileSync('ffmpeg', [
-        '-y',
-        '-framerate', String(scene.fps),
-        '-i', inputPattern,
+      const ffArgs = ['-y', '-framerate', String(scene.fps), '-i', inputPattern];
+      if (audioPath) {
+        ffArgs.push('-i', audioPath);
+        const af = [`volume=${audioVolume}`];
+        if (audioFadeOut > 0) af.push(`afade=t=out:st=${Math.max(0, scene.duration - audioFadeOut).toFixed(2)}:d=${audioFadeOut}`);
+        ffArgs.push('-af', af.join(','), '-c:a', 'aac', '-b:a', '192k', '-shortest');
+      }
+      ffArgs.push(
         '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2',
         '-c:v', 'libx264',
         '-pix_fmt', 'yuv420p',
@@ -101,10 +108,11 @@ export function exportVideo(sceneInput, outPath, opts = {}) {
         '-preset', 'fast',
         '-movflags', '+faststart',
         outPath,
-      ], { stdio: 'pipe' });
+      );
+      execFileSync('ffmpeg', ffArgs, { stdio: 'pipe' });
     }
 
-    return { outPath, format, frames: count, fps: scene.fps, duration: scene.duration };
+    return { outPath, format, frames: count, fps: scene.fps, duration: scene.duration, audio: Boolean(audioPath && format !== 'gif') };
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

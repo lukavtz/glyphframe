@@ -54,8 +54,9 @@ Commands:
                                           Print a single rendered frame to terminal
   sheet <scene.json|template> <out.png> [--frames 6] [--cols 3]
                                           Render multi-frame storyboard contact sheet PNG
-  export <scene.json|template> <out> [--format fmt] [--frame N]
+  export <scene.json|template> <out> [--format fmt] [--frame N] [--audio track.mp3]
                                           Formats: plain, ansi, svg, png, html, player, gif, mp4, webm
+  studio [scene.json|template] [--port N] Open minimal local Web Studio (live preview + timeline)
   play <scene.json|template> [--once]     Play animation live in your terminal
   demo [outDir]                           Render flagship demo pack (MP4, GIF, HTML, sheet, player)
   mcp                                     Start stdio MCP server for AI agents
@@ -139,8 +140,8 @@ async function main() {
     } else if (fmt === 'player') {
       writeFileSync(outPath, exportStandalonePlayer(scene), { encoding: 'utf8', mode: 0o755 });
     } else {
-      const info = exportVideo(scene, outPath, { format: fmt });
-      console.log(`Exported ${info.format.toUpperCase()} (${info.frames} frames @ ${info.fps}fps): ${resolve(outPath)}`);
+      const info = exportVideo(scene, outPath, { format: fmt, audio: args.audio || null });
+      console.log(`Exported ${info.format.toUpperCase()} (${info.frames} frames @ ${info.fps}fps${info.audio ? ' + audio' : ''}): ${resolve(outPath)}`);
       return;
     }
     console.log(`Exported ${fmt.toUpperCase()}: ${resolve(outPath)}`);
@@ -179,6 +180,19 @@ async function main() {
     exportVideo(scene, `${outDir}/cyber-forge.mp4`, { format: 'mp4' });
     exportVideo(scene, `${outDir}/cyber-forge.gif`, { format: 'gif' });
     console.log(`Demo bundle ready in ${outDir}`);
+    return;
+  }
+
+  if (cmd === 'studio') {
+    const { startStudio } = await import('./studio/server.js');
+    const target = args._[1] || 'cyber-forge';
+    const isTemplate = Boolean(getTemplate(target));
+    const { url } = await startStudio({
+      scenePath: isTemplate ? null : target,
+      template: isTemplate ? target : 'cyber-forge',
+      port: Number(args.port ?? 4321),
+    });
+    console.log(`ascii-forge studio running at ${url}`);
     return;
   }
 
